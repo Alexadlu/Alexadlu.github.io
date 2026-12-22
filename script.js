@@ -9,7 +9,7 @@
   const viewer = $('#viewer'), image = $('#large');
   let en = false, year = 'all', current = null;
   const normalize = s => s.toLowerCase().normalize('NFKC').replace(/[\s‐‑–—-]+/g,' ').trim();
-  const index = papers.map(p => normalize(p.textContent));
+  const index = papers.map(p => normalize(p.id.slice(6) + ' ' + p.textContent));
   const visible = () => papers.filter(p => !p.hidden);
   function filter() {
     const terms = normalize(search.value).split(' ').filter(Boolean);
@@ -90,23 +90,26 @@
   }, {passive:true});
   highlight();
   if (!viewer || typeof viewer.showModal !== 'function') return;
+  const illustrated = papers.filter(p => p.querySelector('.publication-media img'));
+  const gallery = () => illustrated.filter(p => !p.hidden);
   function show(p) {
     current = p;
-    const list = visible();
+    const list = gallery();
     const thumb = p.querySelector('.publication-media img');
     const [title, label] = thumb.alt.split(' · ');
     image.alt = thumb.alt;
-    image.src = thumb.src;
-    $('#original').href = thumb.src;
+    const full = thumb.closest('a').href;
+    image.src = full;
+    $('#original').href = full;
     $('#caption').textContent = title + ' · ' + label.split(' / ')[en ? 1 : 0] + '   (' + (list.indexOf(p)+1) + '/' + list.length + ')';
     $('#next').disabled = $('#prev').disabled = list.length < 2;
     if (!viewer.open) viewer.showModal();
   }
   function step(delta) {
-    const list = visible();
+    const list = gallery();
     if (list.length) show(list[(list.indexOf(current) + delta + list.length) % list.length]);
   }
-  papers.forEach(p => p.querySelector('.publication-media a').addEventListener('click',e => {
+  illustrated.forEach(p => p.querySelector('.publication-media a').addEventListener('click',e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault(); show(p);
   }));
@@ -121,7 +124,7 @@
   let start;
   image.addEventListener('touchstart',e => { start = e.touches.length === 1 ? e.touches[0] : null; },{passive:true});
   image.addEventListener('touchend',e => {
-    if (!start || e.touches.length) return;
+    if (!start || e.touches.length || (window.visualViewport?.scale ?? 1) > 1) return;
     const dx = e.changedTouches[0].clientX - start.clientX;
     const dy = e.changedTouches[0].clientY - start.clientY;
     if (Math.abs(dx) > 56 && Math.abs(dx) > 2*Math.abs(dy)) step(dx < 0 ? 1 : -1);
