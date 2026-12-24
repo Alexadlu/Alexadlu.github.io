@@ -220,3 +220,18 @@ h1 .name-en{font:400 clamp(19px,1.7vw,25px)/1.35 Georgia,"Times New Roman",serif
  h1 .name-en{font-size:18px}
 
 }
+
+.traffic{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;gap:32px;border-top:1px solid var(--line);padding-block:36px}
+.traffic h2{font-size:clamp(22px,2vw,28px)}
+.traffic p{font-size:14px;margin:12px 0 4px}
+.traffic small{display:block;font-size:12px;color:#536c70}
+.traffic small a{color:var(--sea);white-space:nowrap}
+.traffic-counts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;min-height:20px}
+.traffic-counts img{height:20px;border-radius:3px}
+.traffic-map{position:relative;aspect-ratio:720/300;background:url("assets/world-land.svg") center/contain no-repeat}
+.traffic-map a{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-height:40px;white-space:nowrap;font:600 12px/1.4 var(--ui);color:var(--sea)}
+.traffic-map a span{background:#ffffffee;border:1px solid #bad0cb;border-radius:4px;padding:3px 7px}
+.traffic-map a:hover span,.traffic-map a:focus-visible span,.traffic-map a.current span{background:var(--sea);color:white;border-color:var(--sea)}
+@media(max-width:820px){.traffic{grid-template-columns:1fr;gap:18px}.traffic-map{width:100%;max-width:520px;justify-self:center}}
+@media(max-width:460px){.traffic-map a{font-size:10px}.traffic-map a span{padding:3px 4px}}
+@media print{.traffic{display:none}}

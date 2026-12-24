@@ -131,3 +131,42 @@
     start = null;
   },{passive:true});
 })();
+
+(() => {
+  const section = document.getElementById('visits');
+  if (!section || location.hostname !== 'alexadlu.github.io' ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  // Only a broad region code leaves the browser. Skip ambiguous ocean and UTC zones.
+  function region(zone) {
+    const [area, city] = zone.split('/');
+    if (area === 'America') {
+      if (/^(Argentina|Araguaina|Asuncion|Bahia|Belem|Boa_Vista|Bogota|Buenos_Aires|Campo_Grande|Caracas|Catamarca|Cayenne|Cordoba|Coyhaique|Cuiaba|Eirunepe|Fortaleza|Guayaquil|Guyana|Jujuy|La_Paz|Lima|Maceio|Manaus|Mendoza|Montevideo|Noronha|Paramaribo|Porto_Velho|Punta_Arenas|Recife|Rio_Branco|Santarem|Santiago|Sao_Paulo)$/.test(city)) return 'sa';
+      return 'na';
+    }
+    if (area === 'Pacific' && /^(Honolulu|Johnston|Midway)$/.test(city)) return 'na';
+    if (area === 'Pacific' && /^(Galapagos|Easter)$/.test(city)) return 'sa';
+    return ({Europe:'eu', Africa:'af', Asia:'as', Australia:'oc', Pacific:'oc'})[area];
+  }
+  function counter(key, label, title) {
+    const link = document.createElement('a');
+    const badge = document.createElement('img');
+    link.href = 'https://hits.sh/' + key + '/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    badge.referrerPolicy = 'no-referrer';
+    badge.alt = title;
+    badge.addEventListener('load', () => {
+      link.append(badge);
+      section.querySelector('.traffic-counts').append(link);
+      section.hidden = false;
+    }, {once:true});
+    badge.src = 'https://hits.sh/' + key + '.svg?style=flat-square&color=08645f&labelColor=27464b&label=' + encodeURIComponent(label);
+  }
+  counter('alexadlu.github.io', 'Page views', '累计浏览量 / Total page views');
+  const key = region(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  const active = section.querySelector('[data-zone="' + key + '"]');
+  if (!active) return;
+  active.classList.add('current');
+  counter('alexadlu.github.io/zone-' + key, active.querySelector('[lang=en]').textContent,
+    active.querySelector('[lang=zh]').textContent + ' · ' + active.querySelector('[lang=en]').textContent);
+})();
