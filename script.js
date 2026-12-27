@@ -151,13 +151,13 @@
   total.referrerPolicy = 'no-referrer';
   total.alt = 'Page views';
   total.addEventListener('load', () => {
-    section.append(total);
-    section.hidden = false;
+    section.querySelector('.traffic-counts').append(total);
   }, {once:true});
   total.src = 'https://hits.sh/alexadlu.github.io.svg?style=flat-square&color=08645f&labelColor=27464b&label=Page%20views';
 
   const key = region(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
   if (key) {
+    section.querySelector('[data-zone="' + key + '"]')?.classList.add('current');
     const regional = new Image();
     regional.referrerPolicy = 'no-referrer';
     regional.src = 'https://hits.sh/alexadlu.github.io/zone-' + key + '.svg';
