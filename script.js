@@ -147,26 +147,19 @@
     if (area === 'Pacific' && /^(Galapagos|Easter)$/.test(city)) return 'sa';
     return ({Europe:'eu', Africa:'af', Asia:'as', Australia:'oc', Pacific:'oc'})[area];
   }
-  function counter(key, label, title) {
-    const link = document.createElement('a');
-    const badge = document.createElement('img');
-    link.href = 'https://hits.sh/' + key + '/';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    badge.referrerPolicy = 'no-referrer';
-    badge.alt = title;
-    badge.addEventListener('load', () => {
-      link.append(badge);
-      section.querySelector('.traffic-counts').append(link);
-      section.hidden = false;
-    }, {once:true});
-    badge.src = 'https://hits.sh/' + key + '.svg?style=flat-square&color=08645f&labelColor=27464b&label=' + encodeURIComponent(label);
-  }
-  counter('alexadlu.github.io', 'Page views', '累计浏览量 / Total page views');
+  const total = document.createElement('img');
+  total.referrerPolicy = 'no-referrer';
+  total.alt = 'Page views';
+  total.addEventListener('load', () => {
+    section.append(total);
+    section.hidden = false;
+  }, {once:true});
+  total.src = 'https://hits.sh/alexadlu.github.io.svg?style=flat-square&color=08645f&labelColor=27464b&label=Page%20views';
+
   const key = region(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-  const active = section.querySelector('[data-zone="' + key + '"]');
-  if (!active) return;
-  active.classList.add('current');
-  counter('alexadlu.github.io/zone-' + key, active.querySelector('[lang=en]').textContent,
-    active.querySelector('[lang=zh]').textContent + ' · ' + active.querySelector('[lang=en]').textContent);
+  if (key) {
+    const regional = new Image();
+    regional.referrerPolicy = 'no-referrer';
+    regional.src = 'https://hits.sh/alexadlu.github.io/zone-' + key + '.svg';
+  }
 })();
